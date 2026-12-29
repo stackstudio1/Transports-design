@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               title="Ekta Tour & Travels"
             >
               <img
-                src="/assets/images/logo.svg"
+                src={`${import.meta.env.BASE_URL}assets/images/logo.svg`}
                 alt="Ekta Tour & Travels"
                 className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-[0_0_12px_rgba(0,210,255,0.7)] group-hover:scale-105 transition-transform"
               />

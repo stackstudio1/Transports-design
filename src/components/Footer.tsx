@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="lg:col-span-3 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src="/assets/images/logo.svg"
+                src={`${import.meta.env.BASE_URL}assets/images/logo.svg`}
                 alt="Ekta Tour & Travels"
                 className="w-10 h-10 object-contain drop-shadow-[0_0_12px_rgba(0,210,255,0.6)]"
               />
