@@ -1,0 +1,434 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#051428" stop-opacity="0.8" />
+      <stop offset="45%" stop-color="#020813" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="1" />
+    </radialGradient>
+
+    <!-- Neon Glow Filters -->
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="24" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="18" result="blur2" />
+      <feGaussianBlur stdDeviation="35" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="textGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00D2FF" flood-opacity="0.9" />
+      <feDropShadow dx="0" dy="0" stdDeviation="16" flood-color="#0284c7" flood-opacity="0.7" />
+    </filter>
+
+    <!-- Gradients -->
+    <linearGradient id="cyanRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+
+    <linearGradient id="cyanRingGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="50%" stop-color="#00D2FF" />
+      <stop offset="100%" stop-color="#0369A1" />
+    </linearGradient>
+
+    <linearGradient id="carBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A" />
+      <stop offset="25%" stop-color="#172554" />
+      <stop offset="60%" stop-color="#0A1E3F" />
+      <stop offset="100%" stop-color="#050E20" />
+    </linearGradient>
+
+    <linearGradient id="carHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00D2FF" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="1" />
+    </linearGradient>
+
+    <linearGradient id="glassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.95" />
+      <stop offset="40%" stop-color="#BAE6FD" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.3" />
+    </linearGradient>
+
+    <linearGradient id="chromeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="50%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#64748B" />
+    </linearGradient>
+
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F0F9FF" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep Black Background with Ambient Center Glow -->
+  <rect width="1000" height="1000" fill="#000000" />
+  <circle cx="500" cy="450" r="450" fill="url(#bgGlow)" />
+
+  <!-- ==================== OUTER NEON CIRCULAR RING ==================== -->
+  <!-- Outer Glow Arc (Stylized C Ring with Opening on Right) -->
+  <g filter="url(#intenseGlow)">
+    <!-- Base Glow Rings -->
+    <path
+      d="M 780 340 A 290 290 0 1 0 780 500"
+      fill="none"
+      stroke="#00D2FF"
+      stroke-width="18"
+      stroke-linecap="round"
+      opacity="0.95"
+    />
+    <path
+      d="M 780 340 A 290 290 0 1 0 780 500"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-width="5"
+      stroke-linecap="round"
+      opacity="0.9"
+    />
+
+    <!-- Stylized Right Terminal Caps for the C -->
+    <path d="M 780 340 L 740 340" stroke="#00D2FF" stroke-width="18" stroke-linecap="round" />
+    <path d="M 780 500 L 740 500" stroke="#00D2FF" stroke-width="18" stroke-linecap="round" />
+    <path d="M 780 340 L 740 340" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+    <path d="M 780 500 L 740 500" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+
+    <!-- Thin Concentric Inner Track -->
+    <circle
+      cx="500"
+      cy="420"
+      r="240"
+      fill="none"
+      stroke="#0284C7"
+      stroke-width="3"
+      opacity="0.4"
+      stroke-dasharray="12 16"
+    />
+  </g>
+
+  <!-- ==================== TOP COMPASS ROSE & GLOBE ==================== -->
+  <g filter="url(#neonGlow)">
+    <!-- Outer Compass Dial Ring -->
+    <circle cx="500" cy="295" r="85" fill="none" stroke="#00D2FF" stroke-width="6" opacity="0.8" />
+    <circle cx="500" cy="295" r="92" fill="none" stroke="#38BDF8" stroke-width="2" opacity="0.5" />
+
+    <!-- 8-Point Compass Star -->
+    <!-- North Spike (Long) -->
+    <polygon points="500,155 514,280 500,270" fill="#FFFFFF" />
+    <polygon points="500,155 486,280 500,270" fill="#93C5FD" />
+
+    <!-- South Spike (Long) -->
+    <polygon points="500,435 514,310 500,320" fill="#93C5FD" />
+    <polygon points="500,435 486,310 500,320" fill="#FFFFFF" />
+
+    <!-- West Spike (Long) -->
+    <polygon points="360,295 485,281 475,295" fill="#FFFFFF" />
+    <polygon points="360,295 485,309 475,295" fill="#93C5FD" />
+
+    <!-- East Spike (Long) -->
+    <polygon points="640,295 515,281 525,295" fill="#93C5FD" />
+    <polygon points="640,295 515,309 525,295" fill="#FFFFFF" />
+
+    <!-- 4 Diagonal Spikes (Medium) -->
+    <!-- North-West -->
+    <polygon points="405,200 488,276 476,284" fill="#FFFFFF" opacity="0.9" />
+    <polygon points="405,200 476,284 482,290" fill="#60A5FA" opacity="0.8" />
+    <!-- North-East -->
+    <polygon points="595,200 512,276 524,284" fill="#60A5FA" opacity="0.8" />
+    <polygon points="595,200 524,284 518,290" fill="#FFFFFF" opacity="0.9" />
+    <!-- South-West -->
+    <polygon points="405,390 488,314 476,306" fill="#60A5FA" opacity="0.8" />
+    <polygon points="405,390 476,306 482,300" fill="#FFFFFF" opacity="0.9" />
+    <!-- South-East -->
+    <polygon points="595,390 512,314 524,306" fill="#FFFFFF" opacity="0.9" />
+    <polygon points="595,390 524,306 518,300" fill="#60A5FA" opacity="0.8" />
+
+    <!-- Center Globe with Latitude/Longitude Grid -->
+    <circle cx="500" cy="295" r="42" fill="#0A1E3F" stroke="#00D2FF" stroke-width="4" />
+    <!-- Equator -->
+    <line x1="458" y1="295" x2="542" y2="295" stroke="#00D2FF" stroke-width="2.5" />
+    <!-- Latitude parallels -->
+    <ellipse cx="500" cy="280" rx="38" ry="10" fill="none" stroke="#00D2FF" stroke-width="2" />
+    <ellipse cx="500" cy="310" rx="38" ry="10" fill="none" stroke="#00D2FF" stroke-width="2" />
+    <!-- Central Meridian -->
+    <line x1="500" y1="253" x2="500" y2="337" stroke="#00D2FF" stroke-width="2.5" />
+    <!-- Curved Meridians -->
+    <ellipse cx="500" cy="295" rx="22" ry="42" fill="none" stroke="#00D2FF" stroke-width="2" />
+    <!-- Glowing Bezel -->
+    <circle cx="500" cy="295" r="44" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.7" />
+  </g>
+
+  <!-- ==================== WINGS & HORIZONTAL SPEED TRAILS ==================== -->
+  <g filter="url(#intenseGlow)">
+    <!-- Rear Wings (Extending to the left) -->
+    <!-- Top Feather -->
+    <path
+      d="M 195 435 Q 120 425 55 450 Q 120 475 195 450 Z"
+      fill="#051E42"
+      stroke="#00D2FF"
+      stroke-width="5"
+    />
+    <!-- Mid Feather -->
+    <path
+      d="M 195 455 Q 130 460 85 485 Q 140 500 195 470 Z"
+      fill="#051E42"
+      stroke="#00D2FF"
+      stroke-width="4.5"
+    />
+    <!-- Bottom Feather -->
+    <path
+      d="M 195 475 Q 145 490 115 515 Q 160 520 195 490 Z"
+      fill="#051E42"
+      stroke="#00D2FF"
+      stroke-width="4"
+    />
+
+    <!-- Rear Horizontal Speed Streamlines -->
+    <line x1="265" y1="375" x2="140" y2="375" stroke="#00D2FF" stroke-width="5" stroke-linecap="round" />
+    <line x1="255" y1="400" x2="110" y2="400" stroke="#00D2FF" stroke-width="6" stroke-linecap="round" />
+    <line x1="245" y1="425" x2="90" y2="425" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" />
+    <line x1="245" y1="455" x2="190" y2="455" stroke="#00D2FF" stroke-width="5" stroke-linecap="round" />
+    <line x1="250" y1="480" x2="190" y2="480" stroke="#00D2FF" stroke-width="5" stroke-linecap="round" />
+    <line x1="255" y1="505" x2="190" y2="505" stroke="#00D2FF" stroke-width="5" stroke-linecap="round" />
+    <line x1="260" y1="530" x2="185" y2="530" stroke="#00D2FF" stroke-width="6" stroke-linecap="round" />
+
+    <!-- Front Wings (Extending to the right) -->
+    <!-- Top Feather -->
+    <path
+      d="M 825 450 Q 890 425 960 450 Q 890 475 825 455 Z"
+      fill="#051E42"
+      stroke="#00D2FF"
+      stroke-width="5"
+    />
+    <!-- Mid Feather -->
+    <path
+      d="M 825 465 Q 880 460 935 485 Q 875 500 825 475 Z"
+      fill="#051E42"
+      stroke="#00D2FF"
+      stroke-width="4.5"
+    />
+    <!-- Bottom Feather -->
+    <path
+      d="M 825 485 Q 865 490 905 515 Q 855 520 825 495 Z"
+      fill="#051E42"
+      stroke="#00D2FF"
+      stroke-width="4"
+    />
+  </g>
+
+  <!-- ==================== MODERN BLUE SEDAN ==================== -->
+  <g>
+    <!-- Ground Baseline / Track with Cyan Underglow -->
+    <line
+      x1="275"
+      y1="570"
+      x2="810"
+      y2="570"
+      stroke="#00D2FF"
+      stroke-width="6"
+      stroke-linecap="round"
+      filter="url(#neonGlow)"
+    />
+    <line
+      x1="320"
+      y1="570"
+      x2="780"
+      y2="570"
+      stroke="#FFFFFF"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      filter="url(#neonGlow)"
+    />
+
+    <!-- Main Car Body Path -->
+    <!-- Rear Bumper -> Trunk -> Rear Windshield -> Roof -> Front Windshield -> Hood -> Front Bumper -> Underbody -->
+    <path
+      d="
+        M 255 470
+        C 255 455, 265 435, 280 425
+        C 295 415, 335 405, 370 405
+        C 385 405, 410 375, 440 370
+        C 475 365, 595 365, 630 375
+        C 660 385, 680 415, 710 435
+        C 735 450, 775 460, 805 475
+        C 815 485, 820 500, 815 515
+        C 810 530, 800 540, 790 545
+        L 775 545
+        A 55 55 0 0 0 655 545
+        L 425 545
+        A 55 55 0 0 0 305 545
+        L 260 545
+        C 250 535, 252 505, 255 470
+        Z
+      "
+      fill="url(#carBody)"
+      stroke="#00D2FF"
+      stroke-width="4.5"
+      filter="url(#neonGlow)"
+    />
+
+    <!-- Car Body Interior Tone -->
+    <path
+      d="
+        M 257 472
+        C 257 457, 267 437, 282 427
+        C 297 417, 337 407, 372 407
+        C 387 407, 412 377, 442 372
+        C 477 367, 593 367, 628 377
+        C 658 387, 678 417, 708 437
+        C 733 452, 773 462, 803 477
+        C 812 486, 816 500, 812 513
+        L 775 543
+        A 53 53 0 0 0 655 543
+        L 425 543
+        A 53 53 0 0 0 305 543
+        L 262 543
+        Z
+      "
+      fill="url(#carBody)"
+    />
+
+    <!-- Roof Curved Highlight -->
+    <path
+      d="M 372 407 C 412 377, 477 367, 628 377 C 658 387, 680 417, 708 437"
+      fill="none"
+      stroke="url(#carHighlight)"
+      stroke-width="3"
+    />
+
+    <!-- Aerodynamic Windows Section -->
+    <!-- Rear Quarter Window -->
+    <path
+      d="M 375 410 C 395 385, 415 376, 440 375 L 485 375 L 485 430 L 368 430 Z"
+      fill="url(#glassGradient)"
+      stroke="#00D2FF"
+      stroke-width="3"
+    />
+    <!-- Front Side Window -->
+    <path
+      d="M 495 375 L 615 375 C 640 385, 665 408, 685 430 L 495 430 Z"
+      fill="url(#glassGradient)"
+      stroke="#00D2FF"
+      stroke-width="3"
+    />
+    <!-- B-Pillar Divider -->
+    <line x1="490" y1="373" x2="490" y2="432" stroke="#0A1E3F" stroke-width="7" />
+    <line x1="490" y1="373" x2="490" y2="432" stroke="#00D2FF" stroke-width="2" />
+
+    <!-- Side Door Handle & Accent Grooves -->
+    <rect x="385" y="440" width="22" height="6" rx="3" fill="#00D2FF" />
+    <rect x="520" y="440" width="24" height="6" rx="3" fill="#00D2FF" />
+
+    <!-- Body Character Line (Sweeping from headlight to taillight) -->
+    <path
+      d="M 270 470 C 350 465, 520 465, 805 485"
+      fill="none"
+      stroke="#00D2FF"
+      stroke-width="3"
+      opacity="0.8"
+    />
+    <path
+      d="M 310 515 C 440 515, 600 515, 765 522"
+      fill="none"
+      stroke="#00D2FF"
+      stroke-width="2"
+      opacity="0.6"
+    />
+
+    <!-- Front Headlight (Bright White Projector with Cyan Halo) -->
+    <g filter="url(#intenseGlow)">
+      <polygon points="785,465 808,475 805,490 745,462" fill="#FFFFFF" />
+      <circle cx="798" cy="478" r="8" fill="#FFFFFF" />
+      <circle cx="798" cy="478" r="16" fill="#00D2FF" opacity="0.6" />
+    </g>
+
+    <!-- Rear Taillight (Vibrant Red-Orange Neon) -->
+    <g filter="url(#neonGlow)">
+      <path
+        d="M 256 460 C 265 455, 290 445, 310 440 L 295 470 L 256 470 Z"
+        fill="#EF4444"
+        stroke="#DC2626"
+        stroke-width="2"
+      />
+      <circle cx="280" cy="455" r="5" fill="#FFA500" />
+    </g>
+
+    <!-- Wheels & Alloy Rims -->
+    <!-- Rear Wheel -->
+    <g transform="translate(365, 525)">
+      <!-- Outer Tire -->
+      <circle cx="0" cy="0" r="48" fill="#020713" stroke="#00D2FF" stroke-width="5" filter="url(#neonGlow)" />
+      <!-- Rim Outer Lip -->
+      <circle cx="0" cy="0" r="38" fill="#0B1A30" stroke="#FFFFFF" stroke-width="3" />
+      <!-- Brake Disc -->
+      <circle cx="0" cy="0" r="28" fill="#1E293B" />
+      <!-- Alloy Wheel Spokes (8 Spokes) -->
+      <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+        <line x1="0" y1="-32" x2="0" y2="32" />
+        <line x1="-32" y1="0" x2="32" y2="0" />
+        <line x1="-23" y1="-23" x2="23" y2="23" />
+        <line x1="-23" y1="23" x2="23" y2="-23" />
+      </g>
+      <!-- Center Hub -->
+      <circle cx="0" cy="0" r="12" fill="#00D2FF" stroke="#FFFFFF" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+
+    <!-- Front Wheel -->
+    <g transform="translate(715, 525)">
+      <!-- Outer Tire -->
+      <circle cx="0" cy="0" r="48" fill="#020713" stroke="#00D2FF" stroke-width="5" filter="url(#neonGlow)" />
+      <!-- Rim Outer Lip -->
+      <circle cx="0" cy="0" r="38" fill="#0B1A30" stroke="#FFFFFF" stroke-width="3" />
+      <!-- Brake Disc -->
+      <circle cx="0" cy="0" r="28" fill="#1E293B" />
+      <!-- Alloy Wheel Spokes (8 Spokes) -->
+      <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round">
+        <line x1="0" y1="-32" x2="0" y2="32" />
+        <line x1="-32" y1="0" x2="32" y2="0" />
+        <line x1="-23" y1="-23" x2="23" y2="23" />
+        <line x1="-23" y1="23" x2="23" y2="-23" />
+      </g>
+      <!-- Center Hub -->
+      <circle cx="0" cy="0" r="12" fill="#00D2FF" stroke="#FFFFFF" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
+    </g>
+  </g>
+
+  <!-- ==================== TYPOGRAPHY: EKTA TOUR & TRAVELS ==================== -->
+  <g filter="url(#textGlow)">
+    <text
+      x="500"
+      y="820"
+      text-anchor="middle"
+      font-family="'Manrope', 'Montserrat', 'Inter', -apple-system, sans-serif"
+      font-weight="900"
+      font-size="78"
+      letter-spacing="0.5"
+      fill="url(#textGrad)"
+      stroke="#00D2FF"
+      stroke-width="3"
+      paint-order="stroke fill"
+    >
+      Ekta Tour &amp; Travels
+    </text>
+  </g>
+</svg>

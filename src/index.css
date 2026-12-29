@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-taxi-gold: #E5A910;
+  --color-taxi-gold-hover: #D49B0A;
+  --color-taxi-amber: #F5A623;
+  --color-charcoal-950: #080A0E;
+  --color-charcoal-900: #0B0D12;
+  --color-charcoal-800: #12151D;
+  --color-charcoal-700: #191D27;
+  --color-charcoal-600: #242A38;
+  --color-metallic-subtle: #8F96A3;
+}
+
+@layer base {
+  :root {
+    --bg-page: #0B0D12;
+    --bg-surface: #12151D;
+    --bg-card: #181C26;
+    --text-primary: #F4F5F7;
+    --text-secondary: #9CA3AF;
+    --border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html.light {
+    --bg-page: #F6F7F9;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --text-primary: #0F1218;
+    --text-secondary: #5A606D;
+    --border-color: rgba(15, 18, 24, 0.08);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    letter-spacing: -0.01em;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+@keyframes routePulse {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(229, 169, 16, 0.5));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 16px rgba(229, 169, 16, 0.85));
+  }
+}
+
+.animate-route-pulse {
+  animation: routePulse 2s ease-in-out infinite;
+}
+
+.tabular-numbers {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   3D TACTILE BUTTONS & MECHANICAL PRESS EFFECTS
+   ========================================================================== */
+
+/* Primary Luxury Taxi Gold 3D Button */
+.btn-3d-gold {
+  position: relative;
+  background-color: #E5A910;
+  color: #0B0D12;
+  box-shadow: 0 4px 0 0 #B88204, 0 6px 14px 0 rgba(0, 0, 0, 0.35);
+  transform: translateY(0);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.btn-3d-gold:hover {
+  background-color: #F5B41E;
+}
+
+.btn-3d-gold:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 0 #B88204, 0 2px 5px 0 rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Secondary Charcoal & Glass 3D Button */
+.btn-3d-dark {
+  position: relative;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 0 0 rgba(255, 255, 255, 0.14), 0 6px 14px 0 rgba(0, 0, 0, 0.3);
+  transform: translateY(0);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+  user-select: none;
+}
+
+.btn-3d-dark:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.btn-3d-dark:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.14), 0 2px 4px 0 rgba(0, 0, 0, 0.2) !important;
+}
+
+/* WhatsApp / Emerald 3D Button */
+.btn-3d-green {
+  position: relative;
+  background-color: #25D366;
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 0 #1A9E4C, 0 6px 14px 0 rgba(0, 0, 0, 0.35);
+  transform: translateY(0);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.btn-3d-green:hover {
+  background-color: #22BF5B;
+}
+
+.btn-3d-green:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 0 #1A9E4C, 0 2px 5px 0 rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Subtle / Compact 3D Button for small controls & tabs */
+.btn-3d-subtle {
+  position: relative;
+  box-shadow: 0 3px 0 0 rgba(0, 0, 0, 0.35);
+  transform: translateY(0);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.btn-3d-subtle:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Global active press feedback on all buttons */
+button:not(:disabled):active,
+a[role="button"]:active {
+  touch-action: manipulation;
+}
+

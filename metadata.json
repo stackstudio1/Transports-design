@@ -1,0 +1,6 @@
+{
+  "name": "Ludhiana to Delhi Taxi Services",
+  "description": "Premium intercity chauffeur and taxi service from Ludhiana to Delhi. Safe, reliable, and comfortable 24/7 one-way and round-trip transfers across Punjab and Delhi NCR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
